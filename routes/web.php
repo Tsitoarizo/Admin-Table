@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Table;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -32,4 +33,24 @@ Route::middleware([
     Route::get('/dashboard', function () {
         return Inertia::render('Dashboard');
     })->name('dashboard');
+
+    Route::get('/floor-map', function () {
+        $tables = Table::query()->get()->map(function ($table) {
+            return [
+                'id' => $table->id,
+                'numero_table' => $table->numero_table,
+                'capacite' => (int) $table->capacite,
+                'emplacement' => $table->emplacement,
+                'statut' => $table->statut,
+            ];
+        });
+
+        return Inertia::render('FloorMap', [
+            'tables' => $tables,
+        ]);
+    })->name('floor-map');
+
+    Route::get('/reservations', function () {
+        return Inertia::render('Reservations');
+    })->name('reservations');
 });

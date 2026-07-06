@@ -51,6 +51,12 @@ const logout = () => {
                                 <NavLink :href="route('dashboard')" :active="route().current('dashboard')">
                                     Dashboard
                                 </NavLink>
+                                <NavLink :href="route('floor-map')" :active="route().current('floor-map')">
+                                    Floor Map
+                                </NavLink>
+                                <NavLink :href="route('reservations')" :active="route().current('reservations')">
+                                    Reservations
+                                </NavLink>
                             </div>
                         </div>
 
